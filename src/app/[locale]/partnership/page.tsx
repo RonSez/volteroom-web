@@ -115,34 +115,52 @@ function PartnershipContent() {
           </div>
 
           <Reveal variant="scale">
-            {/* The photo is a transparent cut-out, so the pool of brand light
-                behind her is what stops her floating in the void of the dark
-                page. Capped well below the 900px source width so it never
-                scales up and goes soft, even at 2x. */}
-            <div className="relative mx-auto w-full max-w-md">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(52% 50% at 50% 42%, rgba(43,164,214,0.22) 0%, rgba(12,14,18,0) 70%)",
-                }}
-              />
-              {/* Photo supplied by the client, already cut out on transparency.
-                  The azure drop-shadow gives the silhouette a rim of light so
-                  she reads as lit rather than pasted on, and the bottom mask
-                  fades the hip-height crop into the page instead of ending it
-                  on a hard horizontal line (the mask clips the glow with it).
-                  The fade starts below her hands so it never eats them. */}
-              <Image
-                src="/brand/partnership/welcome-v3.webp"
-                alt=""
-                width={900}
-                height={1350}
-                sizes="(min-width: 1024px) 22rem, 15rem"
-                className="relative mx-auto h-auto w-full max-w-[22rem] [filter:drop-shadow(0_0_30px_rgba(43,164,214,0.30))_drop-shadow(0_2px_8px_rgba(0,0,0,0.6))] [-webkit-mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)] [mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)]"
-                priority
-              />
+            {/* The sample display stand sits on her open-hand side, so she reads
+                as presenting it. The real stand is 80 cm tall and the photo
+                shows her from head to mid-thigh (~1 m), so the stand is sized
+                to roughly 80% of her height and stands on the same baseline,
+                just above where her photo fades out. */}
+            <div className="mx-auto flex w-full max-w-lg items-end justify-center gap-3 sm:gap-5">
+              <div className="mb-[7%] w-[40%] shrink-0">
+                <Image
+                  src="/brand/partnership/sample-stand.jpg"
+                  alt={t("standAlt")}
+                  width={655}
+                  height={1041}
+                  sizes="(min-width: 1024px) 13rem, 40vw"
+                  className="h-auto w-full rounded-sm shadow-[0_18px_40px_-12px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.06)]"
+                  priority
+                />
+              </div>
+              {/* The photo is a transparent cut-out, so the pool of brand light
+                  behind her is what stops her floating in the void of the dark
+                  page. Capped well below the 900px source width so it never
+                  scales up and goes soft, even at 2x. */}
+              <div className="relative w-[56%] shrink-0">
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "radial-gradient(52% 50% at 50% 42%, rgba(43,164,214,0.22) 0%, rgba(12,14,18,0) 70%)",
+                  }}
+                />
+                {/* Photo supplied by the client, already cut out on transparency.
+                    The azure drop-shadow gives the silhouette a rim of light so
+                    she reads as lit rather than pasted on, and the bottom mask
+                    fades the hip-height crop into the page instead of ending it
+                    on a hard horizontal line (the mask clips the glow with it).
+                    The fade starts below her hands so it never eats them. */}
+                <Image
+                  src="/brand/partnership/welcome-v3.webp"
+                  alt=""
+                  width={900}
+                  height={1350}
+                  sizes="(min-width: 1024px) 18rem, 56vw"
+                  className="relative mx-auto h-auto w-full [filter:drop-shadow(0_0_30px_rgba(43,164,214,0.30))_drop-shadow(0_2px_8px_rgba(0,0,0,0.6))] [-webkit-mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)] [mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)]"
+                  priority
+                />
+              </div>
             </div>
           </Reveal>
         </div>
