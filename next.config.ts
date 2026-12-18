@@ -27,6 +27,14 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: import.meta.dirname,
   },
+  experimental: {
+    serverActions: {
+      // Admin image uploads go through a Server Action (default limit 1 MB).
+      // The client's product PNGs are ~1–1.6 MB, so the default rejected them.
+      // Kept under Vercel's 4.5 MB request-body cap.
+      bodySizeLimit: "4mb",
+    },
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     // Next 16 defaults images.qualities to [75]; whitelist 90 so the
